@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sb-top">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                    </svg>
+                    <span class="logo-text">Spotify</span>
+                </div>
+                <a class="nav-link active" href="#"><i class="fa-solid fa-house"></i> Home</a>
+                <a class="nav-link" href="#" id="sb-search"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+            </div>
+            <div class="sb-lib">
+                <div class="lib-hdr">
+                    <span><i class="fa-solid fa-book-open" style="margin-right:8px"></i>Your Library</span>
+                    <button><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="pills">
+                    <div class="pill active">Playlists</div>
+                    <div class="pill">Albums</div>
+                    <div class="pill">Artists</div>
+                </div>
+                <div class="plist" id="plist"></div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="topbar">
+                <div class="tb-l">
+                    <button class="nbtn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nbtn"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="srch">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="q" placeholder="What do you want to play?" autocomplete="off" />
+                        <button class="xbtn" id="xbtn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="tb-r">
+                    <a href="#" class="tlink">Premium</a>
+                    <a href="#" class="tlink">Support</a>
+                    <button class="signup">Sign up</button>
+                    <button class="login">Log in</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="home">
+                    <div class="greeting" id="greet">Good evening</div>
+                    <div class="qgrid" id="qgrid"></div>
+                    <div class="sec-hdr"><span class="sec-title">Made For You</span><button class="sec-more">Show
+                            all</button></div>
+                    <div class="cgrid" id="mfy"></div>
+                    <div class="sec-hdr"><span class="sec-title">Trending Now</span><button class="sec-more">Show
+                            all</button></div>
+                    <div class="cgrid" id="trending"></div>
+                    <div class="sec-hdr"><span class="sec-title">Popular Artists</span><button class="sec-more">Show
+                            all</button></div>
+                    <div class="cgrid" id="artists"></div>
+                </div>
+                <div id="sr-sec">
+                    <div id="sr-title" class="sec-title" style="padding:24px 0 0"></div>
+                    <div id="sr-body"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- PLAYER -->
+        <footer class="player">
+            <div class="pempty" id="pempty"><i class="fa-solid fa-music" style="margin-right:8px;color:#555"></i>Pick a
+                song to start listening</div>
+            <div class="pt" id="pt" style="display:none">
+                <img class="part" id="part" src="" alt="" />
+                <div>
+                    <div class="pn" id="pn">—</div>
+                    <div class="pa" id="pa">—</div>
+                </div>
+                <button class="plike" id="plike"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="pcenter" id="pcenter" style="display:none">
+                <div class="pctrl">
+                    <button class="cb" id="shuf"><i class="fa-solid fa-shuffle"></i></button>
+                    <button class="cb" id="prev"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="pbtn" id="playbtn"><i class="fa-solid fa-play"></i></button>
+                    <button class="cb" id="nxt"><i class="fa-solid fa-forward-step"></i></button>
+                    <button class="cb" id="rep"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+                <div class="prog-wrap">
+                    <span class="ttime" id="tc">0:00</span>
+                    <div class="pbar" id="pbar">
+                        <div class="pfill" id="pfill" style="width:0%"></div>
+                    </div>
+                    <span class="ttime" id="tt">0:00</span>
+                </div>
+            </div>
+            <div class="pr" id="pr" style="display:none">
+                <button class="vbtn" id="vbtn"><i class="fa-solid fa-volume-high"></i></button>
+                <div class="vbar">
+                    <div class="vfill" id="vfill"></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- YouTube Player Modal -->
+    <div id="yt-modal">
+        <div id="yt-wrap">
+            <button class="yt-close" id="yt-close"><i class="fa-solid fa-xmark"></i></button>
+            <iframe id="yt-iframe" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+        </div>
+        <div class="yt-info">
+            <div class="yt-title" id="yt-modal-title"></div>
+            <div class="yt-artist" id="yt-modal-artist"></div>
+        </div>
+        <div class="yt-hint">Close to return to browsing • Volume controlled in YouTube player</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
